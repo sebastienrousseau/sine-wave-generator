@@ -282,7 +282,7 @@ The hook is intentionally thin: it creates the generator once from the options p
 
 ## Examples
 
-Open `docs/index.html` for a full interactive demo covering:
+The [examples](https://sine-wave-generator.com/examples/) on the website (or `dist/index.html` after `pnpm run build`) are a full interactive demo covering:
 
 - Fundamental wave controls (amplitude, wavelength, easing, pause/resume)
 - Pattern examples (pulse matrix, DNA helix, fluid column, Lissajous orbits)

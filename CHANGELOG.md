@@ -18,6 +18,16 @@ An enhanced sine wave generator tailored for web applications, offering advanced
 
 ---
 
+## Unreleased
+
+### Changed
+
+- The website moves to its own repository, `sebastienrousseau/sine-wave-generator.github.io`, served from Cloudflare Workers; this repository no longer publishes `docs/` to GitHub Pages (`pages.yml`, `docs/`, `copyDistToDocs.js` and the `fs-extra` dev dependency are removed, and `prepare` only builds)
+
+### Security
+
+- Dev-only transitive advisories cleared with override floors: qs, follow-redirects, minimatch, glob, cross-spawn, webpack-dev-middleware, websocket-driver, http-proxy-middleware, ws and terser (test-exclude moves to 8 for glob 14)
+
 ## v0.0.3 (2026-07-05)
 
 ### Added
