@@ -1,5 +1,6 @@
 module.exports = {
 	collectCoverage: true,
+	coverageProvider: "v8",
 	collectCoverageFrom: [
 		"src/sine-wave-generator.js",
 		"src/audio-sync.js",
