@@ -4,7 +4,7 @@
 
 Works as a single `<script>` tag (UMD global `window.SineWaveGenerator`) with no build step, or via `require`/`import` (dual CommonJS/ESM build, resolved through `package.json` exports, with bundled TypeScript types). Renders multiple independently-configured, layered waves at 60fps via `requestAnimationFrame`, with built-in pointer/touch interaction, device-pixel-ratio-aware sizing, `prefers-reduced-motion` and `prefers-color-scheme` awareness, and `ResizeObserver`-based auto-resize. The optional `AudioSync` class binds wave amplitude, speed, and rotation to a live `HTMLMediaElement` or `MediaStream` (music, microphone) via `AnalyserNode` — deriving energy/bass/mid/treble bands, beat detection, and BPM. The optional `useSineWaveGenerator` hook creates, starts, and destroys a generator across a React component's lifecycle.
 
-Package: `@sebastienrousseau/sine-wave-generator` (npm). Current version: 0.0.3. License: Apache-2.0.
+Package: `@sebastienrousseau/sine-wave-generator` (npm). Current version: 0.0.4. License: Apache-2.0.
 
 ## Docs
 
