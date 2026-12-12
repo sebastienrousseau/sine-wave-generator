@@ -89,6 +89,10 @@
 			"types": "./src/use-sine-wave-generator.d.ts",
 			"default": "./src/use-sine-wave-generator.js"
 		},
+		"./multi-channel": {
+			"types": "./src/multi-channel.d.ts",
+			"default": "./src/multi-channel.js"
+		},
 		"./src/sine-wave-generator.js": "./src/sine-wave-generator.js",
 		"./src/audio-sync.js": "./src/audio-sync.js",
 		"./src/use-sine-wave-generator.js": "./src/use-sine-wave-generator.js",
@@ -112,5 +116,5 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"sideEffects": false,
-	"version": "0.0.3"
+	"version": "0.0.4"
 }

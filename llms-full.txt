@@ -2,7 +2,7 @@
 
 > A ~3KB gzipped, zero-runtime-dependency JavaScript library that renders animated sine waves on an HTML5 Canvas 2D context, with an optional Web Audio API audio-reactivity layer (AudioSync) and an optional React hook (useSineWaveGenerator).
 
-Package: `@sebastienrousseau/sine-wave-generator` (npm). Version: 0.0.3. License: Apache-2.0.
+Package: `@sebastienrousseau/sine-wave-generator` (npm). Version: 0.0.4. License: Apache-2.0.
 Homepage: https://sine-wave-generator.com
 Repository: https://github.com/sebastienrousseau/sine-wave-generator
 
