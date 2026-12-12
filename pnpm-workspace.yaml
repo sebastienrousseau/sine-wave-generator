@@ -8,3 +8,13 @@ allowBuilds:
 minimumReleaseAge: 10080
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
+
+overrides:
+  css-what: ">=8.1.0"
+  esbuild: ">=0.28.1"
+  glob: ">=14.0.6"
+  minimatch: ">=11.0.10"
+  qs: ">=6.16.1"
+  serialize-javascript: ">=7.1.3"
+  uuid: ">=11.1.1"
+  websocket-driver: ">=0.8.3"

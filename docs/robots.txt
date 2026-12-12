@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://sine-wave-generator.com/sitemap.xml
