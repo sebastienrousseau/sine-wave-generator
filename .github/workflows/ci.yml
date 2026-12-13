@@ -18,8 +18,9 @@ jobs:
     name: Node CI
     uses: sebastienrousseau/pipelines/.github/workflows/node-ci.yml@main
     with:
-      node-version: "20"
+      node-version: "22"
       package-manager: "pnpm"
+      pnpm-version: "12"
       run-lint: true
       run-typecheck: true
       run-tests: true
