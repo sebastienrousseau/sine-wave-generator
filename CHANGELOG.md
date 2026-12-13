@@ -20,13 +20,31 @@ An enhanced sine wave generator tailored for web applications, offering advanced
 
 ## Unreleased
 
-### Changed
-
-- The website moves to its own repository, `sebastienrousseau/sine-wave-generator.github.io`, served from Cloudflare Workers; this repository no longer publishes `docs/` to GitHub Pages (`pages.yml`, `docs/`, `copyDistToDocs.js` and the `fs-extra` dev dependency are removed, and `prepare` only builds)
+## [0.0.5] - 2026-12-13
 
 ### Security
 
-- Dev-only transitive advisories cleared with override floors: qs, follow-redirects, minimatch, glob, cross-spawn, webpack-dev-middleware, websocket-driver, http-proxy-middleware, ws and terser (test-exclude moves to 8 for glob 14)
+- Resolve CodeQL `js/double-escaping` in `__tests__/helpers/extractCodeBlocks.js` via single-pass HTML entity decoding and `js/bad-tag-filter` in README/Getting Started example tests via `DOMParser`.
+- Pin `sebastienrousseau/pipelines/node-ci.yml` and GitHub Actions by commit SHA, upgrade to Node 24's bundled npm CLI for OIDC publishing, enable weekly Dependabot monitoring, and align `pnpm-lock.yaml` with `pnpm` 12 `trustPolicy: no-downgrade`.
+
+### Fixed
+
+- Update `README.md` release and dual-license (`Apache-2.0 OR MIT`) badges, fix the `SECURITY.md` link, document the `/multi-channel` (`generateMultiChannelSine`) export subpath, and synchronize `CITATION.cff`, `SECURITY.md`, `llms.txt`, `llms-full.txt`, and HTML `softwareVersion` metadata to `0.0.5`.
+
+## [0.0.4] - 2026-12-12
+
+### Added
+
+- Multi-channel sine synthesis subpath (`@sebastienrousseau/sine-wave-generator/multi-channel`) exporting `generateMultiChannelSine`, `computeStereoGains`, and `computeSpatialGains` with TypeScript declarations.
+- Dual `Apache-2.0 OR MIT` licensing (`LICENSE-APACHE` and `LICENSE-MIT`) and npm Trusted Publishing (OIDC) with SLSA provenance.
+
+### Changed
+
+- The website moves to its own repository, `sebastienrousseau/sine-wave-generator.github.io`, served from Cloudflare Workers; this repository no longer publishes `docs/` to GitHub Pages (`pages.yml`, `docs/`, `copyDistToDocs.js` and the `fs-extra` dev dependency are removed, and `prepare` only builds).
+
+### Security
+
+- Dev-only transitive advisories cleared with override floors: qs, follow-redirects, minimatch, glob, cross-spawn, webpack-dev-middleware, websocket-driver, http-proxy-middleware, ws and terser (test-exclude moves to 8 for glob 14).
 
 ## v0.0.3 (2026-07-05)
 

@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/sebastienrousseau/sine-wave-generator"
 url: "https://github.com/sebastienrousseau/sine-wave-generator"
 license: "Apache-2.0 OR MIT"
-version: 0.0.3
-date-released: "2026-07-11"
+version: 0.0.5
+date-released: "2026-12-13"
 abstract: >-
   Animated sine wave generator for HTML5 Canvas with Web Audio sync and React support.
