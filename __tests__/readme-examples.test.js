@@ -14,13 +14,11 @@ const PACKAGE_JSON = require("../package.json");
 const BLOCKS = extractMarkdownCodeBlocks(README);
 
 const extractInlineScript = (html) => {
-	const scripts = [
-		...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g),
-	];
-	const inline = scripts.find(
-		(m) => !/<script[^>]*\ssrc=/.test(m[0]) && m[1].trim().length > 0,
+	const doc = new window.DOMParser().parseFromString(html, "text/html");
+	const inline = [...doc.querySelectorAll("script")].find(
+		(el) => !el.hasAttribute("src") && (el.textContent || "").trim().length > 0,
 	);
-	return inline ? inline[1] : null;
+	return inline ? inline.textContent : null;
 };
 
 describe("README.md code examples", () => {
