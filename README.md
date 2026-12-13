@@ -8,7 +8,7 @@
 
 # Sine Wave Generator — Smooth Canvas Animation
 
-[![Build](https://img.shields.io/github/actions/workflow/status/sebastienrousseau/sine-wave-generator/release.yml?style=for-the-badge)](https://github.com/sebastienrousseau/sine-wave-generator/actions) [![Version](https://img.shields.io/badge/Version-v0.0.3-blue?style=for-the-badge)](https://github.com/sebastienrousseau/sine-wave-generator/releases/tag/v0.0.3) [![License](https://img.shields.io/badge/License-Apache--2.0-green.svg?style=for-the-badge)](LICENSE) [![npm](https://img.shields.io/npm/v/@sebastienrousseau/sine-wave-generator?style=for-the-badge)](https://www.npmjs.com/package/@sebastienrousseau/sine-wave-generator) [![Bundle size](https://img.shields.io/bundlephobia/minzip/@sebastienrousseau/sine-wave-generator?style=for-the-badge&label=gzip%20size)](https://bundlephobia.com/package/@sebastienrousseau/sine-wave-generator) [![Last Commit](https://img.shields.io/github/last-commit/sebastienrousseau/sine-wave-generator?style=for-the-badge)](https://github.com/sebastienrousseau/sine-wave-generator/commits)
+[![Build](https://img.shields.io/github/actions/workflow/status/sebastienrousseau/sine-wave-generator/release.yml?style=for-the-badge)](https://github.com/sebastienrousseau/sine-wave-generator/actions) [![Release](https://img.shields.io/github/v/release/sebastienrousseau/sine-wave-generator?style=for-the-badge)](https://github.com/sebastienrousseau/sine-wave-generator/releases) [![License](https://img.shields.io/badge/License-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge)](LICENSE-APACHE) [![npm](https://img.shields.io/npm/v/@sebastienrousseau/sine-wave-generator?style=for-the-badge)](https://www.npmjs.com/package/@sebastienrousseau/sine-wave-generator) [![Bundle size](https://img.shields.io/bundlephobia/minzip/@sebastienrousseau/sine-wave-generator?style=for-the-badge&label=gzip%20size)](https://bundlephobia.com/package/@sebastienrousseau/sine-wave-generator) [![Last Commit](https://img.shields.io/github/last-commit/sebastienrousseau/sine-wave-generator?style=for-the-badge)](https://github.com/sebastienrousseau/sine-wave-generator/commits)
 
 ---
 
@@ -258,6 +258,30 @@ Metrics returned by `update()`/`getMetrics()`: `energy`, `bass`, `mid`, `treble`
 
 ---
 
+### Multi-channel PCM synthesis
+
+Generate multi-channel stereo or spatial PCM sine buffers via the `/multi-channel` subpath:
+
+```js
+import {
+	generateMultiChannelSine,
+	computeStereoGains,
+	computeSpatialGains,
+} from "@sebastienrousseau/sine-wave-generator/multi-channel";
+
+const buffer = generateMultiChannelSine({
+	frequency: 440,
+	sampleRate: 48000,
+	duration: 0.5,
+	channelCount: 2,
+	pan: -0.25,
+});
+```
+
+<p align="right"><a href="#sine-wave-generator--smooth-canvas-animation">Back to Top</a></p>
+
+---
+
 ## React
 
 An optional `useSineWaveGenerator` hook is available from the `/use-sine-wave-generator` subpath (raw source, not bundled — `react` is a peer dependency, only required if you import this). It creates the generator on mount, starts it, and destroys it on unmount.
@@ -362,10 +386,10 @@ Note: neither `llms.txt` adoption nor MCP exposure is proven to affect search ra
 
 Please read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before opening a pull request.
 
-For security issues, see [SECURITY.md](.github/SECURITY.md).
+For security issues, see [SECURITY.md](SECURITY.md).
 
 ---
 
 ## License
 
-This project is licensed under the **Apache-2.0 License**. See [LICENSE](LICENSE).
+This project is dual-licensed under your choice of the **[Apache-2.0 License](LICENSE-APACHE)** or the **[MIT License](LICENSE-MIT)**. See [LICENSE](LICENSE).
