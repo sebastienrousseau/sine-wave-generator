@@ -12,13 +12,16 @@ const extractMarkdownCodeBlocks = (markdown) => {
 	return blocks;
 };
 
+const HTML_ENTITIES = {
+	"&lt;": "<",
+	"&gt;": ">",
+	"&quot;": '"',
+	"&#39;": "'",
+	"&amp;": "&",
+};
+
 const decodeHtmlEntities = (text) =>
-	text
-		.replace(/&lt;/g, "<")
-		.replace(/&gt;/g, ">")
-		.replace(/&amp;/g, "&")
-		.replace(/&quot;/g, '"')
-		.replace(/&#39;/g, "'");
+	text.replace(/&(?:lt|gt|quot|#39|amp);/g, (entity) => HTML_ENTITIES[entity]);
 
 /** Extracts <pre class="code-block"><code>...</code></pre> blocks from an HTML string, HTML-entity-decoded, in document order. */
 const extractHtmlCodeBlocks = (html) => {

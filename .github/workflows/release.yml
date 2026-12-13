@@ -62,10 +62,10 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 12
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22"
+          node-version: "24"
           cache: "pnpm"
           registry-url: "https://registry.npmjs.org"
           scope: "@sebastienrousseau"
@@ -86,10 +86,6 @@ jobs:
         run: pnpm install --frozen-lockfile
       - if: steps.published.outputs.skip != 'true'
         run: pnpm run build
-      # Trusted publishing requires npm CLI 11.5.1+; the version bundled
-      # with actions/setup-node isn't guaranteed to be new enough yet.
-      - if: steps.published.outputs.skip != 'true'
-        run: npm install -g npm@latest
       - name: Publish to npm
         if: steps.published.outputs.skip != 'true'
         run: npm publish --access public --tag latest --provenance

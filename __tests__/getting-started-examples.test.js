@@ -12,13 +12,11 @@ const PACKAGE_JSON = require("../package.json");
 const BLOCKS = extractHtmlCodeBlocks(PAGE_HTML);
 
 const extractInlineScript = (html) => {
-	const scripts = [
-		...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g),
-	];
-	const inline = scripts.find(
-		(m) => !/<script[^>]*\ssrc=/.test(m[0]) && m[1].trim().length > 0,
+	const doc = new window.DOMParser().parseFromString(html, "text/html");
+	const inline = [...doc.querySelectorAll("script")].find(
+		(el) => !el.hasAttribute("src") && (el.textContent || "").trim().length > 0,
 	);
-	return inline ? inline[1] : null;
+	return inline ? inline.textContent : null;
 };
 
 describe("getting-started.html code examples", () => {
@@ -67,6 +65,17 @@ describe("getting-started.html code examples", () => {
 
 	it("has at least the expected number of code blocks (catches accidental markup breakage)", () => {
 		expect(BLOCKS.length).toBeGreaterThanOrEqual(10);
+	});
+
+	it("decodes HTML entities in a single pass without double-unescaping", () => {
+		const sample =
+			'<pre class="code-block"><code>&amp;#39; &amp;quot; &lt;SCRIPT&gt;const x = 1;&lt;/SCRIPT&gt;</code></pre>';
+		expect(extractHtmlCodeBlocks(sample)).toEqual([
+			"&#39; &quot; <SCRIPT>const x = 1;</SCRIPT>",
+		]);
+		expect(extractInlineScript("<SCRIPT>window.__upper = 1;</SCRIPT>")).toBe(
+			"window.__upper = 1;",
+		);
 	});
 
 	it("every install/CDN snippet references the real, current package name", () => {
