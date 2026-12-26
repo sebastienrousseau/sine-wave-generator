@@ -16,7 +16,7 @@ concurrency:
 jobs:
   ci:
     name: Node CI
-    uses: sebastienrousseau/pipelines/.github/workflows/node-ci.yml@15f83af79eb458b313b6f9578c95dd49934c03ef # main
+    uses: sebastienrousseau/pipelines/.github/workflows/node-ci.yml@bc5f32fbf640915cb3fb56a9cf907f308f80fcc6 # main
     with:
       node-version: "22"
       package-manager: "pnpm"
